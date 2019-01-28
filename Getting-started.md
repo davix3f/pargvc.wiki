@@ -1,4 +1,4 @@
-# How to?
+# Getting started
 
 In this first section of the wiki, I'll explain how to install and use `pargvc`
 
@@ -13,4 +13,4 @@ and `pargvc.h` in **/usr/include/**
 ## Usage
 To include pargvc in your C code, add the line `#include <pargvc.h>` where needed. At this point you'll be able
 to use every function included with the version you installed.
-**When compiling with gcc**, add the `lpargvc` flag to the command.
+**When compiling with gcc**, add the `-lpargvc` flag to the command.
