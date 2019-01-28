@@ -8,4 +8,5 @@ Check out the next pages!
 
 # Fast links
 
-[How to](../How-to)
+* [Getting started](../Getting-started)
+* [How to](../How-to)
