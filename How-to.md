@@ -26,55 +26,62 @@ is the "call" itself: in the command `./myapp -f check --whatever`,
 ## First steps
 
 To initialize pargvc, we need to call the `pargvc_init` function; name checks out.
-Let's analyze this function:
 
-`void pargvc_init(int number_of_mandatory_args, int number_of_optional_args, char** argv, int argc);`
-
-* **int** `number_of_mandatory_args` specifies the number of positional arguments
-needed by the application;
-* **int** `number_of_optional_args` specifies the number of optional arguments for our application.
-
- **What are optional arguments?**
- Optional arguments may be flags (like `--connect-using-wpa2`) or additional
- info given to the app (like `./openfile myfile --open-mode read+write`)
+`void pargvc_init(char** argv, int argc);`
 
 * `char** argv, int argc`: pass argv and argc as values for this argument,
  so that pargvc can copy them for later access.
 
 ## Declaring arguments
 
-To declare a mandtory argument, use `add_mandatory_argument`.
+To declare a mandatory argument, use `add_mandatory_argument`.
 
-`add_mandatory_argument(const char* flag, int value_level, const char* help)`
+`add_mandatory_argument(const char* flag, , const char* help)`
 
 * **const char*** `flag`: this is the name assigned to the mandatory argument.
  An example may be "FILE_TO_OPEN", for a program which file content.
-* **int** `value_level`: this value is used to determine how pargvc will
- behave during value assignment.
 
- According to the header, value_level values are 0 and 1.
-
-  * **0**: value required
-
-    If the value is missing, an error will come up.
-    This is the best value_level for a mandatory argument.
-
-  * **1**: value optional
-
-    If a value is given, it will be stored;
-    if not, the value assigned to
-    that argument will be "TRUE".
 * **const char*** `help`: a brief explanation of what the argument is.
  Not mandatory, but surely helpful when the --help flag will be called.
 
-Instead, use `add_optional_argument` to delare an optional argument.
+To declare an optional argument, use `add_optional_argument`.
+
+ **What are optional arguments?**
+ Optional arguments may be flags (like `--connect-using-wpa2`) or additional
+ info given to the app (like `./openfile myfile --open-mode read+write`)
 
 `int add_optional_argument(const char* flag, const char* extended, int value_level, const char* help)`
 
 * **const char*** `flag`: it's recommended to give a value starting with a minus sign and then a single char, like `-m`.
 * **const char*** `extended`: it's recommended to give a value starting with two minus sign and then a full word, like `--connect-mode`.
-* **int** `value_level`: same as *add_mandatory_argument*.
+* **int** `value_level`: this value is used to determine how pargvc will
+ behave during value assignment.
+
+ According to the header, value_level values are 0 and 1.
+
+  * **0** or **VAL_REQ**: value required
+
+    If the value is missing, an error will come up.
+    This is the best value_level for a mandatory argument.
+
+  * **1** or **VAL_OPT**: value optional
+
+    If a value is given, it will be stored;
+    if not, the value assigned to
+    that argument will be "TRUE".
+  * **2** or **VAL_NOT**: value not accepted
+
+    Value won't be stored; Instead of using
+    this value level, it's better to call **add_switch**
+
 * **const char*** `help`: same as *add_mandatory_argument*.
+
+
+### Switches
+
+pargvc supports switches, which are special optional arguments: they do not accepted
+values, but instead act like switches: if they are called inside the command, a "TRUE"
+value will be assigned. Like a switch on/off state.
 
 
 ## Accessing argument values
