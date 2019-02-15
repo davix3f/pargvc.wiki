@@ -118,11 +118,12 @@ without making the appropriate corrections will result in unexpected behavior
 
 int main(int argc, char** argv)
 {
-    pargvc_init(1, 2, argv, argc);
+    pargvc_init(argv, argc);
 
-    add_mandatory_argument("FILE", 0, "File to open");
-    add_optional_argument("-c", "--char-number", 1, "Print the number of chars in the file");
-    add_optional_argument("-d", "--delete", 0, "YES to delete after reading, NO to keep the file");
+    add_mandatory_argument("FILE", "File to open");
+    add_optional_argument("-c", "--char-number", VAL_OPT, "Print the number of chars in the file. Accepts number of chars as value");
+    add_optional_argument("-d", "--delete", VAL_REQ, "YES to delete after reading, NO to keep the file");
+    add_switch("--c", "--confirm-delete", "Ask for user input to delete file);
 
     parse_argv();
 
@@ -141,7 +142,17 @@ int main(int argc, char** argv)
         if(strcmp(get_arg_value("--delete"), "YES")==0)
         {
             delete_file(myfile);
-            printf("File %s deleted!\n", get_arg_value("FILE"));
+            if(check_flag("--user-confirm")==1)
+            {
+                if(ask_user_confirm()=="proceed")
+                {
+                    printf("File %s deleted!\n", get_arg_value("FILE"));
+                }
+            }
+            else
+            {
+                printf("File %s deleted!\n", get_arg_value("FILE"));
+            }
         }
         else if(strcmp(get_arg_value("--delete"), "NO")==0)
         {
