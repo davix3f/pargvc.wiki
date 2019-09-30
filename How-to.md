@@ -1,4 +1,4 @@
-# How to actually use pargvc
+# How to use pargvc
 
 After including the `pargvc.h` header in your code, it's time to
 see how pargvc allows you to quickly interact with argv.
@@ -29,7 +29,7 @@ To initialize pargvc, we need to call the `pargvc_init` function; name checks ou
 
 `void pargvc_init(char** argv, int argc);`
 
-* `char** argv, int argc`: pass argv and argc as values for this argument,
+*   `char** argv, int argc`: pass argv and argc as values for this argument,
  so that pargvc can copy them for later access.
 
 ## Declaring arguments
@@ -38,10 +38,10 @@ To declare a mandatory argument, use `add_mandatory_argument`.
 
 `add_mandatory_argument(const char* flag, , const char* help)`
 
-* **const char*** `flag`: this is the name assigned to the mandatory argument.
+*   **const char*** `flag`: this is the name assigned to the mandatory argument.
  An example may be "FILE_TO_OPEN", for a program which file content.
 
-* **const char*** `help`: a brief explanation of what the argument is.
+*   **const char*** `help`: a brief explanation of what the argument is.
  Not mandatory, but surely helpful when the --help flag will be called.
 
 To declare an optional argument, use `add_optional_argument`.
@@ -52,29 +52,29 @@ To declare an optional argument, use `add_optional_argument`.
 
 `int add_optional_argument(const char* flag, const char* extended, int value_level, const char* help)`
 
-* **const char*** `flag`: it's recommended to give a value starting with a minus sign and then a single char, like `-m`.
-* **const char*** `extended`: it's recommended to give a value starting with two minus sign and then a full word, like `--connect-mode`.
-* **int** `value_level`: this value is used to determine how pargvc will
+*   **const char*** `flag`: it's recommended to give a value starting with a minus sign and then a single char, like `-m`.
+*   **const char*** `extended`: it's recommended to give a value starting with two minus sign and then a full word, like `--connect-mode`.
+*   **int** `value_level`: this value is used to determine how pargvc will
  behave during value assignment.
 
- According to the header, value_level values are 0 and 1.
+According to the header, value_level values are 0 and 1.
 
-  * **0** or **VAL_REQ**: value required
+*   **0** or **VAL_REQ**: value required
 
     If the value is missing, an error will come up.
     This is the best value_level for a mandatory argument.
 
-  * **1** or **VAL_OPT**: value optional
+*   **1** or **VAL_OPT**: value optional
 
     If a value is given, it will be stored;
     if not, the value assigned to
     that argument will be "TRUE".
-  * **2** or **VAL_NOT**: value not accepted
+*   **2** or **VAL_NOT**: value not accepted
 
     Value won't be stored; Instead of using
     this value level, it's better to call **add_switch**
 
-* **const char*** `help`: same as *add_mandatory_argument*.
+*   **const char*** `help`: same as *add_mandatory_argument*.
 
 
 ### Switches
