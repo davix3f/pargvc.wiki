@@ -10,3 +10,4 @@ Check out the next pages!
 
 * [Getting started](./Getting-started)
 * [How to](./How-to)
+* [Setters](./Setters.md)
