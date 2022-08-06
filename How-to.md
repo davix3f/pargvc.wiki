@@ -79,7 +79,7 @@ According to the header, value_level values are 0 and 1.
 
 ### Switches
 
-pargvc supports switches, which are special optional arguments: they do not accepted
+pargvc supports switches, which are special optional arguments: they do not accept
 values, but instead act like switches: if they are called inside the command, a "TRUE"
 value will be assigned. Like a switch on/off state.
 
